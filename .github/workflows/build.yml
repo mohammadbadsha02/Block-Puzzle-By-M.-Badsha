@@ -9,7 +9,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: main          # আপনার রিপোর ডিফল্ট ব্রাঞ্চ (main)
+          fetch-depth: 0     # ← এটাই اصلی সমাধান: পুরো git history লোড করবে
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
