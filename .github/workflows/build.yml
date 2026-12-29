@@ -9,25 +9,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      GIT_DEFAULT_HASH: sha256   # ← SHA-256 রিপোজিটরির জন্য জরুরি
+      GIT_DEFAULT_HASH: sha256
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6   # ← v6.0.3 বা তার বেশি ব্যবহার করুন
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Force Gradle 8.4
+        run: gradle wrapper --gradle-version 8.4
+
       - name: Build Debug APK
-        run: |
-          if [ ! -f gradlew ]; then gradle wrapper; fi
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
