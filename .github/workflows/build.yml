@@ -8,12 +8,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256   # ← SHA-256 রিপোজিটরির জন্য জরুরি
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6   # ← v6.0.3 বা তার বেশি ব্যবহার করুন
         with:
-          ref: main          # আপনার রিপোর ডিফল্ট ব্রাঞ্চ (main)
-          fetch-depth: 0     # ← এটাই اصلی সমাধান: পুরো git history লোড করবে
+          fetch-depth: 0
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
